@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puding Modisco - Arsyhil Cake</title>
+    <!-- Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Konfigurasi Tailwind untuk mendukung Dark Mode berbasis class dan palet warna kustom
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: {
+                            800: '#881337',
+                            900: '#7f1d1d',
+                            950: '#4c0519',
+                        },
+                        cream: {
+                            50: '#fdf8f5',
+                            100: '#f5ebe0',
+                            200: '#e3d5ca',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gaya tambahan untuk transisi halus dan efek visual tanpa aset eksternal */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .placeholder-pattern {
+            background-image: radial-gradient(rgba(136, 19, 55, 0.12) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+        .dark .placeholder-pattern {
+            background-image: radial-gradient(rgba(253, 248, 245, 0.1) 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-stone-800 dark:bg-stone-950 dark:text-cream-50 antialiased selection:bg-crimson-800 selection:text-cream-50">
+
+    <!-- 1. HEADER & NAVIGASI -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-cream-50/90 dark:bg-stone-950/90 border-b border-cream-200 dark:border-stone-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo / Label -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-crimson-900 to-crimson-800 flex items-center justify-center text-cream-50 font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                    AC
+                </div>
+                <div>
+                    <span class="block font-extrabold text-lg sm:text-xl tracking-tight text-crimson-900 dark:text-cream-100">
+                        Arsyhil Cake
+                    </span>
+                    <span class="block text-[11px] font-medium text-stone-500 dark:text-stone-400 -mt-1">
+                        Dapur Camilan Keluarga
+                    </span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700 dark:text-stone-300">
+                <a href="#bahan" class="hover:text-crimson-800 dark:hover:text-cream-200 transition-colors">Bahan Utama</a>
+                <a href="#keunggulan" class="hover:text-crimson-800 dark:hover:text-cream-200 transition-colors">Kenapa Modisco?</a>
+                <a href="#promo" class="hover:text-crimson-800 dark:hover:text-cream-200 transition-colors">Promo 3 Hari</a>
+            </nav>
+
+            <!-- Tombol Aksi Header: Toggle Mode Gelap & Tombol Pesan -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="themeToggle" type="button" aria-label="Ubah Mode Gelap"
+                    class="p-2.5 sm:p-3 rounded-2xl bg-cream-100 dark:bg-stone-800 text-crimson-900 dark:text-cream-100 hover:bg-cream-200 dark:hover:bg-stone-700 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                    <!-- Ikon Matahari (Muncul saat mode gelap) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Ikon Bulan (Muncul saat mode terang) -->
+                    <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="openOrderModal()"
+                    class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-crimson-900 hover:bg-crimson-800 text-cream-50 text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all active:scale-95">
+                    Pesan Sekarang
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION & HITUNG MUNDUR PROMO 3 HARI -->
+        <section id="promo" class="relative overflow-hidden py-10 sm:py-16 lg:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    
+                    <!-- Kolom Kiri: Copywriting & Countdown -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-100 dark:bg-stone-900 border border-cream-200 dark:border-stone-800 text-crimson-900 dark:text-cream-200 text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-crimson-800 animate-pulse"></span>
+                            Camilan Menyehatkan Pilihan Keluarga & Remaja
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-crimson-900 dark:text-cream-50 leading-tight">
+                            Lembutnya <span class="text-crimson-800 dark:text-rose-400">Puding Modisco</span>, Teman Seru Setiap Suasana.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Perpaduan susu, pisang, dan kacang hijau yang lembut di mulut. Cocok untuk menemani waktu belajar remaja hingga sajian praktis penuh kehangatan untuk ibu rumah tangga di rumah.
+                        </p>
+
+                        <!-- Hitung Mundur Promo 3 Hari -->
+                        <div class="p-4 sm:p-5 rounded-3xl bg-cream-100/80 dark:bg-stone-900 border border-cream-200 dark:border-stone-800 max-w-lg mx-auto lg:mx-0 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-crimson-900 dark:text-rose-300">
+                                    Penawaran Spesial Minggu Ini
+                                </span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-crimson-900 text-cream-50 font-medium">
+                                    Terbatas 3 Hari
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center" id="countdownContainer">
+                                <div class="p-2.5 sm:p-3 rounded-2xl bg-cream-50 dark:bg-stone-950 border border-cream-200 dark:border-stone-800">
+                                    <span id="cd-days" class="block text-xl sm:text-2xl font-extrabold text-crimson-900 dark:text-cream-50">03</span>
+                                    <span class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Hari</span>
+                                </div>
+                                <div class="p-2.5 sm:p-3 rounded-2xl bg-cream-50 dark:bg-stone-950 border border-cream-200 dark:border-stone-800">
+                                    <span id="cd-hours" class="block text-xl sm:text-2xl font-extrabold text-crimson-900 dark:text-cream-50">00</span>
+                                    <span class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Jam</span>
+                                </div>
+                                <div class="p-2.5 sm:p-3 rounded-2xl bg-cream-50 dark:bg-stone-950 border border-cream-200 dark:border-stone-800">
+                                    <span id="cd-minutes" class="block text-xl sm:text-2xl font-extrabold text-crimson-900 dark:text-cream-50">00</span>
+                                    <span class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Menit</span>
+                                </div>
+                                <div class="p-2.5 sm:p-3 rounded-2xl bg-cream-50 dark:bg-stone-950 border border-cream-200 dark:border-stone-800">
+                                    <span id="cd-seconds" class="block text-xl sm:text-2xl font-extrabold text-crimson-800 dark:text-rose-400">00</span>
+                                    <span class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Detik</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol CTA Utama -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                            <button type="button" onclick="openOrderModal()"
+                                class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-crimson-900 to-crimson-800 hover:from-crimson-800 hover:to-crimson-900 text-cream-50 font-bold text-base shadow-lg hover:shadow-xl transition-all active:scale-95">
+                                Pesan Sekarang
+                            </button>
+                            <a href="#bahan"
+                                class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-cream-100 dark:bg-stone-900 hover:bg-cream-200 dark:hover:bg-stone-800 text-crimson-900 dark:text-cream-100 font-semibold text-base border border-cream-200 dark:border-stone-800 transition-colors text-center">
+                                Lihat 6 Bahan Utama
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kotak Placeholder Visual Produk (Tanpa Gambar Eksternal) -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl bg-gradient-to-br from-cream-100 to-cream-200 dark:from-stone-900 dark:to-stone-800 p-6 sm:p-8 border-2 border-dashed border-crimson-800/30 dark:border-cream-200/20 shadow-xl placeholder-pattern">
+                            <div class="aspect-square rounded-2xl bg-gradient-to-tr from-crimson-900 via-crimson-800 to-rose-800 p-6 flex flex-col items-center justify-center text-center text-cream-50 shadow-inner animate-float">
+                                <!-- Ilustrasi Geometris Cup Puding Sederhana via CSS/SVG Inline -->
+                                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-cream-50/15 backdrop-blur-sm border border-cream-50/30 flex items-center justify-center mb-4 shadow-md">
+                                    <svg class="w-14 h-14 text-cream-100" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M16 26h32l-4 24a4 4 0 0 1-4 3H24a4 4 0 0 1-4-3l-4-24z" fill="rgba(253,248,245,0.2)"/>
+                                        <path d="M14 26c0-6 8-10 18-10s18 4 18 10" stroke-linecap="round"/>
+                                        <circle cx="32" cy="13" r="3" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs uppercase tracking-widest text-cream-200 font-semibold mb-1">
+                                    Placeholder Visual Produk
+                                </span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                                    Puding Modisco
+                                </h2>
+                                <p class="text-xs sm:text-sm text-cream-100/90 mt-2 max-w-xs">
+                                    Tekstur lembut dengan kombinasi pisang, kacang hijau, dan susu yang pas.
+                                </p>
+                                <div class="mt-4 inline-block px-3.5 py-1 rounded-full bg-cream-50 text-crimson-900 text-xs font-bold">
+                                    Arsyhil Cake
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECTION BAHAN UTAMA (6 KARTU BAHAN) -->
+        <section id="bahan" class="py-14 sm:py-20 bg-cream-100/60 dark:bg-stone-900/50 border-y border-cream-200 dark:border-stone-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-crimson-800 dark:text-rose-400">
+                        Komposisi Pilihan
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-crimson-900 dark:text-cream-50 mt-2">
+                        6 Bahan Utama Puding Modisco
+                    </h2>
+                    <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 mt-3">
+                        Setiap cup dibuat dari bahan dapur yang familiar, diolah dengan takaran seimbang untuk menghasilkan rasa yang gurih, manis lembut, dan mengenyangkan.
+                    </p>
+                </div>
+
+                <!-- Grid 6 Kartu Bahan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Kartu 1: Mentega -->
+                    <article class="rounded-3xl bg-cream-50 dark:bg-stone-900 p-6 border border-cream-200 dark:border-stone-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="h-36 rounded-2xl bg-gradient-to-br from-amber-100 to-cream-200 dark:from-stone-800 dark:to-stone-800/60 border border-dashed border-crimson-800/25 dark:border-stone-700 flex flex-col items-center justify-center p-4 mb-5 text-center placeholder-pattern">
+                            <span class="w-10 h-10 rounded-xl bg-amber-300/60 dark:bg-amber-500/20 text-crimson-900 dark:text-amber-300 font-bold flex items-center justify-center mb-2">01</span>
+                            <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">Kotak Ilustrasi Mentega</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-crimson-900 dark:text-cream-100 mb-2">Mentega</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            Memberikan aroma wangi yang menggugah selera sekaligus menciptakan sensasi tekstur lembut dan lumer di setiap sendokan puding.
+                        </p>
+                    </article>
+
+                    <!-- Kartu 2: Gula -->
+                    <article class="rounded-3xl bg-cream-50 dark:bg-stone-900 p-6 border border-cream-200 dark:border-stone-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="h-36 rounded-2xl bg-gradient-to-br from-cream-100 to-stone-200/70 dark:from-stone-800 dark:to-stone-800/60 border border-dashed border-crimson-800/25 dark:border-stone-700 flex flex-col items-center justify-center p-4 mb-5 text-center placeholder-pattern">
+                            <span class="w-10 h-10 rounded-xl bg-crimson-900/10 dark:bg-cream-100/10 text-crimson-900 dark:text-cream-200 font-bold flex items-center justify-center mb-2">02</span>
+                            <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">Kotak Ilustrasi Gula</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-crimson-900 dark:text-cream-100 mb-2">Gula</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            Ditakar secara pas untuk menghadirkan rasa manis yang ringan, tidak membuat enek, dan menyeimbangkan gurihnya bahan lainnya.
+                        </p>
+                    </article>
+
+                    <!-- Kartu 3: Susu Bubuk -->
+                    <article class="rounded-3xl bg-cream-50 dark:bg-stone-900 p-6 border border-cream-200 dark:border-stone-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="h-36 rounded-2xl bg-gradient-to-br from-orange-50 to-cream-200 dark:from-stone-800 dark:to-stone-800/60 border border-dashed border-crimson-800/25 dark:border-stone-700 flex flex-col items-center justify-center p-4 mb-5 text-center placeholder-pattern">
+                            <span class="w-10 h-10 rounded-xl bg-orange-200/60 dark:bg-orange-500/20 text-crimson-900 dark:text-orange-200 font-bold flex items-center justify-center mb-2">03</span>
+                            <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">Kotak Ilustrasi Susu Bubuk</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-crimson-900 dark:text-cream-100 mb-2">Susu Bubuk</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            Menjadi ciri khas utama olahan Modisco yang memberikan cita rasa creamy, gurih lembut, dan disukai remaja maupun anak-anak.
+                        </p>
+                    </article>
+
+                    <!-- Kartu 4: Pure Pisang -->
+                    <article class="rounded-3xl bg-cream-50 dark:bg-stone-900 p-6 border border-cream-200 dark:border-stone-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="h-36 rounded-2xl bg-gradient-to-br from-yellow-100/80 to-cream-200 dark:from-stone-800 dark:to-stone-800/60 border border-dashed border-crimson-800/25 dark:border-stone-700 flex flex-col items-center justify-center p-4 mb-5 text-center placeholder-pattern">
+                            <span class="w-10 h-10 rounded-xl bg-yellow-300/50 dark:bg-yellow-500/20 text-crimson-900 dark:text-yellow-200 font-bold flex items-center justify-center mb-2">04</span>
+                            <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">Kotak Ilustrasi Pure Pisang</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-crimson-900 dark:text-cream-100 mb-2">Pure Pisang</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            Pisang matang yang dihaluskan memberikan aroma buah alami, rasa manis lembut, dan kepadatan tekstur yang mengenyangkan.
+                        </p>
+                    </article>
+
+                    <!-- Kartu 5: Pure Kacang Hijau -->
+                    <article class="rounded-3xl bg-cream-50 dark:bg-stone-900 p-6 border border-cream-200 dark:border-stone-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="h-36 rounded-2xl bg-gradient-to-br from-emerald-100/60 to-cream-200 dark:from-stone-800 dark:to-stone-800/60 border border-dashed border-crimson-800/25 dark:border-stone-700 flex flex-col items-center justify-center p-4 mb-5 text-center placeholder-pattern">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-300/40 dark:bg-emerald-500/20 text-crimson-900 dark:text-emerald-200 font-bold flex items-center justify-center mb-2">05</span>
+                            <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">Kotak Ilustrasi Pure Kacang Hijau</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-crimson-900 dark:text-cream-100 mb-2">Pure Kacang Hijau</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            Kacang hijau rebus yang dihaluskan menambah kekayaan rasa tradisional yang akrab di lidah keluarga sekaligus menambah serat alami.
+                        </p>
+                    </article>
+
+                    <!-- Kartu 6: Bubuk Agar-Agar -->
+                    <article class="rounded-3xl bg-cream-50 dark:bg-stone-900 p-6 border border-cream-200 dark:border-stone-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="h-36 rounded-2xl bg-gradient-to-br from-rose-100/70 to-cream-200 dark:from-stone-800 dark:to-stone-800/60 border border-dashed border-crimson-800/25 dark:border-stone-700 flex flex-col items-center justify-center p-4 mb-5 text-center placeholder-pattern">
+                            <span class="w-10 h-10 rounded-xl bg-rose-300/50 dark:bg-rose-500/20 text-crimson-900 dark:text-rose-200 font-bold flex items-center justify-center mb-2">06</span>
+                            <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">Kotak Ilustrasi Bubuk Agar-Agar</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-crimson-900 dark:text-cream-100 mb-2">Bubuk Agar-Agar</h3>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                            Mengikat seluruh campuran bahan menjadi puding yang kenyal lembut, mudah disendok, dan menyegarkan saat disajikan dingin.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECTION KEUNGGULAN CAMILAN MENYEHATKAN -->
+        <section id="keunggulan" class="py-14 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-gradient-to-br from-crimson-900 to-crimson-800 text-cream-50 p-8 sm:p-12 shadow-xl">
+                    <div class="max-w-2xl mb-10">
+                        <span class="text-xs font-bold uppercase tracking-widest text-cream-200">
+                            Pilihan Cerdas Sehari-Hari
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">
+                            Kenapa Memilih Puding Modisco?
+                        </h2>
+                        <p class="text-sm sm:text-base text-cream-100/90 mt-3 leading-relaxed">
+                            Dirancang sebagai alternatif camilan harian yang praktis dan bersahabat untuk seluruh anggota keluarga tanpa rasa khawatir.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 rounded-2xl bg-cream-50/10 backdrop-blur-sm border border-cream-50/15">
+                            <div class="w-10 h-10 rounded-xl bg-cream-50 text-crimson-900 font-extrabold flex items-center justify-center mb-4">
+                                1
+                            </div>
+                            <h3 class="text-lg font-bold mb-2">Mengenyangkan & Praktis</h3>
+                            <p class="text-sm text-cream-100/85 leading-relaxed">
+                                Kombinasi pisang, kacang hijau, dan susu membantu mengganjal rasa lapar di sela aktivitas belajar remaja atau kesibukan ibu di rumah.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-cream-50/10 backdrop-blur-sm border border-cream-50/15">
+                            <div class="w-10 h-10 rounded-xl bg-cream-50 text-crimson-900 font-extrabold flex items-center justify-center mb-4">
+                                2
+                            </div>
+                            <h3 class="text-lg font-bold mb-2">Tekstur Lembut & Ramah</h3>
+                            <p class="text-sm text-cream-100/85 leading-relaxed">
+                                Olahan pure buah dan kacang hijau yang halus berpadu dengan agar-agar menghasilkan puding yang nyaman dinikmati berbagai usia.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-cream-50/10 backdrop-blur-sm border border-cream-50/15">
+                            <div class="w-10 h-10 rounded-xl bg-cream-50 text-crimson-900 font-extrabold flex items-center justify-center mb-4">
+                                3
+                            </div>
+                            <h3 class="text-lg font-bold mb-2">Sajian Rumahan Terpercaya</h3>
+                            <p class="text-sm text-cream-100/85 leading-relaxed">
+                                Dibuat dengan bahan dapur yang jelas dan rasa manis yang terjaga, cocok sebagai stok camilan dingin di kulkas keluarga.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-cream-50/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-sm text-cream-100 font-medium text-center sm:text-left">
+                            Tertarik mencoba kelembutan Puding Modisco dari Arsyhil Cake hari ini?
+                        </p>
+                        <button type="button" onclick="openOrderModal()"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-cream-50 hover:bg-cream-100 text-crimson-900 font-bold text-sm shadow-md transition-all active:scale-95">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. FOOTER SEDERHANA -->
+    <footer class="bg-cream-100 dark:bg-stone-900 border-t border-cream-200 dark:border-stone-800 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-extrabold text-lg text-crimson-900 dark:text-cream-100">Arsyhil Cake</span>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                    Puding Modisco — Camilan Menyehatkan untuk Remaja & Keluarga.
+                </p>
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400">
+                &copy; <span id="currentYear"></span> Arsyhil Cake. Hak Cipta Dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 6. MODAL FORMULIR PEMESANAN SIMULASI -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="relative w-full max-w-md rounded-3xl bg-cream-50 dark:bg-stone-900 border border-cream-200 dark:border-stone-800 p-6 sm:p-8 shadow-2xl transform transition-all">
+            
+            <!-- Tombol Tutup Modal -->
+            <button type="button" onclick="closeOrderModal()" aria-label="Tutup Formulir"
+                class="absolute top-5 right-5 p-2 rounded-xl bg-cream-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:text-crimson-900 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Tampilan Formulir Pemesanan -->
+            <div id="orderFormContainer">
+                <span class="inline-block px-3 py-1 rounded-full bg-cream-100 dark:bg-stone-800 text-crimson-900 dark:text-rose-300 text-xs font-bold mb-2">
+                    Simulasi Pemesanan
+                </span>
+                <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-crimson-900 dark:text-cream-50">
+                    Pesan Puding Modisco
+                </h3>
+                <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 mb-5">
+                    Isi detail pesanan simulasi Anda di bawah ini. Tidak ada data pribadi yang disimpan atau dikirim keluar.
+                </p>
+
+                <form id="simulationOrderForm" class="space-y-4">
+                    <div>
+                        <label for="customerName" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1.5">
+                            Nama Panggilan
+                        </label>
+                        <input type="text" id="customerName" required placeholder="Contoh: Kak Rina / Bunda Sari"
+                            class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 dark:bg-stone-800 border border-cream-200 dark:border-stone-700 text-sm text-stone-800 dark:text-cream-50 focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="variantSelect" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1.5">
+                                Pilihan Paket
+                            </label>
+                            <select id="variantSelect"
+                                class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 dark:bg-stone-800 border border-cream-200 dark:border-stone-700 text-sm text-stone-800 dark:text-cream-50 focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                                <option value="Paket Hemat (3 Cup)">Paket Hemat (3 Cup)</option>
+                                <option value="Paket Keluarga (6 Cup)">Paket Keluarga (6 Cup)</option>
+                                <option value="Paket Belajar (4 Cup)">Paket Belajar (4 Cup)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="quantityInput" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1.5">
+                                Jumlah Paket
+                            </label>
+                            <input type="number" id="quantityInput" min="1" max="20" value="1" required
+                                class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 dark:bg-stone-800 border border-cream-200 dark:border-stone-700 text-sm text-stone-800 dark:text-cream-50 focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="orderNotes" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-1.5">
+                            Catatan Tambahan (Opsional)
+                        </label>
+                        <textarea id="orderNotes" rows="2" placeholder="Contoh: Disajikan dingin ya..."
+                            class="w-full px-4 py-3 rounded-2xl bg-cream-100/70 dark:bg-stone-800 border border-cream-200 dark:border-stone-700 text-sm text-stone-800 dark:text-cream-50 focus:outline-none focus:ring-2 focus:ring-crimson-800"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-2xl bg-crimson-900 hover:bg-crimson-800 text-cream-50 font-bold text-sm shadow-md transition-all active:scale-95">
+                        Kirim Simulasi Pesanan
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tampilan Konfirmasi Simulasi (Muncul setelah submit) -->
+            <div id="orderConfirmationContainer" class="hidden text-center py-4 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 mx-auto flex items-center justify-center">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-extrabold text-crimson-900 dark:text-cream-50">
+                    Simulasi Pesanan Diterima!
+                </h4>
+                <div id="confirmationSummary" class="p-4 rounded-2xl bg-cream-100 dark:bg-stone-800 text-left text-xs sm:text-sm text-stone-700 dark:text-stone-200 space-y-1.5">
+                    <!-- Ringkasan diisi melalui JavaScript -->
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400">
+                    Terima kasih telah mencoba simulasi pemesanan <strong>Arsyhil Cake</strong>. Data ini hanya tampil sementara di layar Anda.
+                </p>
+                <button type="button" onclick="resetAndCloseModal()"
+                    class="w-full py-3 rounded-2xl bg-crimson-900 hover:bg-crimson-800 text-cream-50 font-bold text-sm transition-all">
+                    Selesai & Tutup
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT UNTUK INTERAKTIVITAS -->
+    <script>
+        // 1. Set Tahun Otomatis di Footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // 2. Pengaturan Mode Gelap (Dark Mode Toggle)
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const htmlElement = document.documentElement;
+
+        function updateThemeIcons(isDark) {
+            if (isDark) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        // Cek preferensi awal
+        const savedTheme = localStorage.getItem('arsyhil-theme');
+        if (savedTheme === 'dark') {
+            htmlElement.classList.add('dark');
+            updateThemeIcons(true);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = htmlElement.classList.toggle('dark');
+            localStorage.setItem('arsyhil-theme', isDark ? 'dark' : 'light');
+            updateThemeIcons(isDark);
+        });
+
+        // 3. Hitung Mundur Promo 3 Hari (Dinamis)
+        (function initCountdown() {
+            const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+            let targetTime = localStorage.getItem('arsyhil-promo-end');
+
+            if (!targetTime || Number(targetTime) <= Date.now()) {
+                targetTime = Date.now() + THREE_DAYS_MS;
+                localStorage.setItem('arsyhil-promo-end', targetTime);
+            }
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+
+            function updateTimer() {
+                const now = Date.now();
+                let diff = Number(targetTime) - now;
+
+                if (diff <= 0) {
+                    // Reset otomatis siklus promo 3 hari jika waktu habis
+                    targetTime = now + THREE_DAYS_MS;
+                    localStorage.setItem('arsyhil-promo-end', targetTime);
+                    diff = THREE_DAYS_MS;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        })();
+
+        // 4. Kontrol Modal Formulir Pemesanan Simulasi
+        const orderModal = document.getElementById('orderModal');
+        const orderFormContainer = document.getElementById('orderFormContainer');
+        const orderConfirmationContainer = document.getElementById('orderConfirmationContainer');
+        const simulationOrderForm = document.getElementById('simulationOrderForm');
+        const confirmationSummary = document.getElementById('confirmationSummary');
+
+        function openOrderModal() {
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function resetAndCloseModal() {
+            simulationOrderForm.reset();
+            orderConfirmationContainer.classList.add('hidden');
+            orderFormContainer.classList.remove('hidden');
+            closeOrderModal();
+        }
+
+        // Tutup modal jika area latar belakang gelap diklik
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                closeOrderModal();
+            }
+        });
+
+        // Tangani pengiriman formulir simulasi secara lokal tanpa menyimpan data pribadi
+        simulationOrderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('customerName').value.trim();
+            const variant = document.getElementById('variantSelect').value;
+            const quantity = document.getElementById('quantityInput').value;
+            const notes = document.getElementById('orderNotes').value.trim();
+
+            // Sanitasi teks sederhana dengan textContent untuk keamanan
+            confirmationSummary.innerHTML = '';
+
+            const items = [
+                { label: 'Nama Panggilan', value: name },
+                { label: 'Pilihan Paket', value: variant },
+                { label: 'Jumlah', value: `${quantity} Paket` },
+                { label: 'Catatan', value: notes || 'Tidak ada catatan khusus' }
+            ];
+
+            items.forEach(item => {
+                const row = document.createElement('p');
+                const strong = document.createElement('strong');
+                strong.textContent = `${item.label}: `;
+                row.appendChild(strong);
+                row.appendChild(document.createTextNode(item.value));
+                confirmationSummary.appendChild(row);
+            });
+
+            orderFormContainer.classList.add('hidden');
+            orderConfirmationContainer.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
